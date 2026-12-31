@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ウィットゥーンタウン ｜ v0.8.1</title>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ウィットゥーンタウン ｜ v0.8.4</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:radial-gradient(#56649a,#142347);display:grid;place-items:center;height:100dvh;overflow:hidden;color:white;font-family:"Hiragino Maru Gothic ProN","Yu Gothic",sans-serif}
@@ -114,6 +114,7 @@ b{background:#202551eb;border:.2cqw solid #ffefcb;padding:1cqw 1.7cqw;border-rad
 .inspect h1{margin:1.1cqw 0}
 .inspect button{padding:.7cqw 2cqw;font-size:2.1cqw}
 .collection button{position:relative}.collection strong{position:absolute;top:0;right:.4cqw;color:#b46115;font-size:2.5cqw}.collection button,.missing{line-height:1.32}.collection .giftPic,.missing span{height:10cqw;width:10cqw}
+.titleVersion{position:absolute;left:2cqw;bottom:2cqw;padding:.45em .95em;border:1px solid #ffe3ab;border-radius:2em;background:#20204dec;color:#fff5d8;font-size:clamp(12px,1.95cqw,28px);line-height:1.15;letter-spacing:.05em;font-variant-numeric:tabular-nums;pointer-events:none}
 .titleSave{position:absolute;right:1.4cqw;top:2cqw;display:grid;gap:1.3cqw}
 .titleSave button{font-size:1.8cqw;padding:0 1.1cqw}
 #hud .mapSave{position:absolute;top:40cqw;left:0;font-size:1.85cqw}
@@ -13876,52 +13877,52 @@ function confirmBackup(data,cancel){
 }
 </script><script>// デリの商品番号は保存用。画像シートも同じ順番。
 const goods=[
- ['せんせの赤ペン',50,'金のお星さまが揺れる、花丸専用の一本。'],
- ['肉球キーチェーン',50,'にゃおちが焼いたクッキーそっくり。'],
- ['焼き魚消しゴム',50,'消しても消しても、また浮かぶ…？'],
- ['虹色の筆バッジ',50,'はるフィーの今日の気分は、ぜんぶの色！'],
- ['せんせのぬいぐるみ',200,'小さな黒板にも、ねこの絵が描いてあるよ。'],
- ['ぎょぎょのぬいぐるみ',200,'ふわふわのお魚フードが自慢です。'],
- ['にゃおちのぬいぐるみ',200,'おやつの時間は、いつも一緒。'],
- ['はるフィーのぬいぐるみ',200,'ひざの上は白猫の特等席。'],
- ['お魚のきんちゃく',100,'小さな宝物を入れて、いざ大航海！'],
- ['ペンキ缶ポーチ',100,'逆さにしても、ペンキはこぼれないよ。'],
- ['肩のりぎょぎょ',150,'すやすや……次の汽笛まで寝かせてね。'],
- ['町のスノードーム',500,'雪の夜のランタンを、ずっと手のひらに。'],
- ...['せんせ','ぎょぎょ','にゃおち','はるフィー'].map(n=>[n+'のミニぬい',120,'バッグにゆらゆら。'+n+'と一緒に町を歩こう。']),
- ...['せんせ','ぎょぎょ','にゃおち','はるフィー'].map(n=>[n+'の缶バッジ',60,'記念写真から飛び出した、'+n+'の笑顔。']),
- ...['ゴーグル','お魚','肉球','パレット'].map(n=>[n+'のミニタオル',80,'雪遊びのあとに。ふんわり刺繍の'+n+'柄。']),
- ...['赤ペン','お魚','肉球'].map(n=>[n+'のピンバッジ',50,'襟もとに小さく光る、金ぶちの'+n+'。']),
- ['黒板のパスケース',100,'ひみつの通学路への定期券を入れてね。'],
- ...['お魚','肉球','赤ペン'].map(n=>[n+'のヘアクリップ',70,'風の強い船の上でも、'+n+'が前髪を守るよ。']),
- ['ランタンストラップ',180,'スマホに小さな灯り。点灯式の思い出に。'],
- ...['ポップコーン','浜焼き','肉球クッキー'].map(n=>[n+'のマグネット',80,'お店のメニューが磁石に！ 今日のおやつは'+n+'？']),
- ['黒板のふせん',50,'白いねこが伝言をあずかります。'],
- ['黒板バケット',180,'せんせの黒板にポップコーンが山盛り！'],
- ['焼き網お魚バケット',220,'網の中身は焼き魚？ じつはポップコーン！'],
- ['白ねこのぬいぐるみ',220,'はるフィーのお手伝いで、ほっぺにペンキ。'],
- ['にゃおちのパペット',250,'両手の肉球でお出迎え。おやつにしよう！'],
- ...['干物','煮付け','お刺身'].map(n=>[n+'ぎょぎょ',130,'浜焼き食堂のぬいぐるみバッジ。今日は'+n+'の気分。']),
- ['ぎょぎょクッション',250,'ふかふかの背中で、お昼寝しよう。'],
- ['赤ペンライト',160,'花丸を描くと、夜空に赤い光の輪。'],
- ['ランタンライト',250,'汽笛が聞こえたら、お部屋でも点灯式。'],
- ['せんせの日めくり',150,'一日ひとつ、せんせのおしえをめくろう。'],
- ['ぬりえキット',120,'雪だるまに何色のマフラーを巻こう？'],
- ['ツンツン髪カチューシャ',220,'せんせの銀髪とゴーグルで、朝礼の準備！'],
- ['お魚ファンキャップ',220,'ぎょぎょとおそろい。横のヒレも動くよ。'],
- ['ねこ耳カチューシャ',220,'にゃおちのリボンに肉球をひとつ。'],
- ['ペンキベレー帽',220,'はるフィーの筆がはねた、世界にひとつの柄。'],
- ['おそろいバンダナ',260,'ウィップとギョールの２枚組。正体はひみつ！'],
- ['肉球ミトン',140,'雪玉にも、ぷにっと肉球のあと。'],
- ['ウィット組パーカー',300,'背中のゴーグルがせんせのクラスの目印。'],
- ['ぎょぎょ班パーカー',300,'背中のお魚について、船着き場に集合！'],
- ['貝汁のスーベニアカップ',150,'手のひらまであったかい、せんせの貝汁。'],
- ['ねこ耳屋根のクッキー缶',180,'屋根を開けると、にゃおちのお菓子の香り。'],
- ['いたずらコンビぬい',400,'ウィップとギョールの２体セット。今夜も作戦会議中。'],
- ['おそろいバッジ',200,'ウィップとギョールの変装マスクをふたりで分けよう。'],
- ['町の入学セット',350,'名札、ノート、赤ペン。今日からきみもウィット組！'],
- ['４人のアクリルスタンド',450,'仲良し４人が並んだ、雪の町の記念写真。'],
- ['ステッカーシート',100,'ノートのすみっこにも小さな町を作れるよ。']
+ ['せんせの赤ペン',100,'金のお星さまが揺れる、花丸専用の一本。'],
+ ['肉球キーチェーン',100,'にゃおちが焼いたクッキーそっくり。'],
+ ['焼き魚消しゴム',100,'消しても消しても、また浮かぶ…？'],
+ ['虹色の筆バッジ',100,'はるフィーの今日の気分は、ぜんぶの色！'],
+ ['せんせのぬいぐるみ',1200,'小さな黒板にも、ねこの絵が描いてあるよ。'],
+ ['ぎょぎょのぬいぐるみ',1200,'ふわふわのお魚フードが自慢です。'],
+ ['にゃおちのぬいぐるみ',1200,'おやつの時間は、いつも一緒。'],
+ ['はるフィーのぬいぐるみ',1200,'ひざの上は白猫の特等席。'],
+ ['お魚のきんちゃく',800,'小さな宝物を入れて、いざ大航海！'],
+ ['ペンキ缶ポーチ',800,'逆さにしても、ペンキはこぼれないよ。'],
+ ['肩のりぎょぎょ',1600,'すやすや……次の汽笛まで寝かせてね。'],
+ ['町のスノードーム',15000,'雪の夜のランタンを、ずっと手のひらに。'],
+ ...['せんせ','ぎょぎょ','にゃおち','はるフィー'].map(n=>[n+'のミニぬい',800,'バッグにゆらゆら。'+n+'と一緒に町を歩こう。']),
+ ...['せんせ','ぎょぎょ','にゃおち','はるフィー'].map(n=>[n+'の缶バッジ',500,'記念写真から飛び出した、'+n+'の笑顔。']),
+ ...['ゴーグル','お魚','肉球','パレット'].map(n=>[n+'のミニタオル',600,'雪遊びのあとに。ふんわり刺繍の'+n+'柄。']),
+ ...['赤ペン','お魚','肉球'].map(n=>[n+'のピンバッジ',250,'襟もとに小さく光る、金ぶちの'+n+'。']),
+ ['黒板のパスケース',700,'ひみつの通学路への定期券を入れてね。'],
+ ...['お魚','肉球','赤ペン'].map(n=>[n+'のヘアクリップ',500,'風の強い船の上でも、'+n+'が前髪を守るよ。']),
+ ['ランタンストラップ',1800,'スマホに小さな灯り。点灯式の思い出に。'],
+ ...['ポップコーン','浜焼き','肉球クッキー'].map(n=>[n+'のマグネット',300,'お店のメニューが磁石に！ 今日のおやつは'+n+'？']),
+ ['黒板のふせん',150,'白いねこが伝言をあずかります。'],
+ ['黒板バケット',2000,'せんせの黒板にポップコーンが山盛り！'],
+ ['焼き網お魚バケット',2500,'網の中身は焼き魚？ じつはポップコーン！'],
+ ['白ねこのぬいぐるみ',2000,'はるフィーのお手伝いで、ほっぺにペンキ。'],
+ ['にゃおちのパペット',2400,'両手の肉球でお出迎え。おやつにしよう！'],
+ ...['干物','煮付け','お刺身'].map(n=>[n+'ぎょぎょ',900,'浜焼き食堂のぬいぐるみバッジ。今日は'+n+'の気分。']),
+ ['ぎょぎょクッション',2500,'ふかふかの背中で、お昼寝しよう。'],
+ ['赤ペンライト',1500,'花丸を描くと、夜空に赤い光の輪。'],
+ ['ランタンライト',3000,'汽笛が聞こえたら、お部屋でも点灯式。'],
+ ['せんせの日めくり',1200,'一日ひとつ、せんせのおしえをめくろう。'],
+ ['ぬりえキット',900,'雪だるまに何色のマフラーを巻こう？'],
+ ['ツンツン髪カチューシャ',4000,'せんせの銀髪とゴーグルで、朝礼の準備！'],
+ ['お魚ファンキャップ',4000,'ぎょぎょとおそろい。横のヒレも動くよ。'],
+ ['ねこ耳カチューシャ',4000,'にゃおちのリボンに肉球をひとつ。'],
+ ['ペンキベレー帽',4000,'はるフィーの筆がはねた、世界にひとつの柄。'],
+ ['おそろいバンダナ',3500,'ウィップとギョールの２枚組。正体はひみつ！'],
+ ['肉球ミトン',1200,'雪玉にも、ぷにっと肉球のあと。'],
+ ['ウィット組パーカー',6000,'背中のゴーグルがせんせのクラスの目印。'],
+ ['ぎょぎょ班パーカー',6000,'背中のお魚について、船着き場に集合！'],
+ ['貝汁のスーベニアカップ',1500,'手のひらまであったかい、せんせの貝汁。'],
+ ['ねこ耳屋根のクッキー缶',2000,'屋根を開けると、にゃおちのお菓子の香り。'],
+ ['いたずらコンビぬい',6000,'ウィップとギョールの２体セット。今夜も作戦会議中。'],
+ ['おそろいバッジ',1800,'ウィップとギョールの変装マスクをふたりで分けよう。'],
+ ['町の入学セット',6000,'名札、ノート、赤ペン。今日からきみもウィット組！'],
+ ['４人のアクリルスタンド',12000,'仲良し４人が並んだ、雪の町の記念写真。'],
+ ['ステッカーシート',500,'ノートのすみっこにも小さな町を作れるよ。']
 ]
 const purseKey='witt-deli-1'
 let purse={coins:0,owned:[],pin:-1,first:true},keep=true
@@ -13939,9 +13940,10 @@ let pendingPrize=false
 function winCoins(n){
  if(!pendingPrize)return ''
  pendingPrize=false
- let bonus=purse.first?Math.max(0,50-n):0
+ const firstGift=Math.min(...goods.map(g=>g[1]))
+ let bonus=purse.first?Math.max(0,firstGift-n):0
  purse.first=false;purse.coins+=n+bonus;savePurse()
- return '<span class="gain">❄ ＋'+(n+bonus)+' 枚'+(bonus?'（初回特典込み）':'')+'　所持 '+purse.coins+' 枚'+(keep?'':'・保存不可')+'</span>'
+ return '<span class="gain">❄ ＋'+(n+bonus)+' 枚'+(bonus?'（初回特典込み）':'')+'　所持 '+coinText(purse.coins)+' 枚'+(keep?'':'・保存不可')+'</span>'
 }
 const shelves=['小さな品','ぬいぐるみ','町の宝物','バッジ','身につける','暮らし','限定品']
 const racks=[
@@ -13953,7 +13955,7 @@ const racks=[
  [20,21,22,23,36,37,56,57],[]
 ]
 let shelf=0,leaf=0,reading=false,viewed=-1
-function rarity(i){return goods[i][1]>=300?'★★★':goods[i][1]>=120?'★★':'★'}
+function rarity(i){return '★'.repeat(1+[500,1000,3000,10000].filter(min=>goods[i][1]>=min).length)}
 // 元絵の余白に合わせて棚・詳細・お気に入りで同じ範囲を表示する。
 const frames=[
  [[0,362,724,1086,1448],[0,362,724,1086]],
@@ -13975,7 +13977,8 @@ function giftPic(i){
  return '<span class="giftPic" style="'+css+'"></span>'
 }
 
-function wallet(){return '<span class="wallet"><i>❄</i> '+purse.coins+' 枚'+(keep?'':'（保存不可）')+'</span>'}
+function coinText(n){return n.toLocaleString('ja-JP')}
+function wallet(){return '<span class="wallet"><i>❄</i> '+coinText(purse.coins)+' 枚'+(keep?'':'（保存不可）')+'</span>'}
 function mapDeli(){
  return '<div class="row">'+btn('‹ 分身を選ぶ','choose()')+btn(wallet()+'　デリへ','walkDeli()','gold')+'</div>'
 }
@@ -14015,7 +14018,7 @@ function visitDeli(album=false,page=shelf,num=page===shelf?leaf:0){
  const cards=ids.slice(num*4,num*4+4).map(i=>{
   const [name,cost]=goods[i],owned=purse.owned.includes(i)
   const artBox=album&&!owned?'<span class="unknown">？</span>':giftPic(i)
-  return btn('<small>'+rarity(i)+'</small>'+artBox+'<span class=productName>'+name+'</span><em>'+(owned?(purse.pin===i?'♥ 飾り中':'交換済み'):(album?'未入手 ':'')+'❄ '+cost+' 枚')+'</em>','inspectGift('+i+')',owned?'bought':'')
+  return btn('<small>'+rarity(i)+'</small>'+artBox+'<span class=productName>'+name+'</span><em>'+(owned?(purse.pin===i?'♥ 飾り中':'交換済み'):(album?'未入手 ':'')+'❄ '+coinText(cost)+' 枚')+'</em>','inspectGift('+i+')',owned?'bought':'')
  }).join('')
  const title='<h1>'+(album?'おみやげ帳':'ウィットゥーン・デリ')+'　<small>収集率 '+Math.floor(100*count/goods.length)+'%　'+count+' / '+goods.length+'</small></h1>'
  const footer=pages?'<div class="row pager">'+btn('‹ 前へ',nav(page,(num+pages-1)%pages))+'<span>'+ (num+1)+' / '+pages+'　｜　'+(count===goods.length?'全種類そろったよ！ せんせの花丸♡':'この棚　'+ids.filter(i=>purse.owned.includes(i)).length+' / '+ids.length+' 点')+'</span>'+btn('次へ ›',nav(page,(num+1)%pages))+'</div>':''
@@ -14024,7 +14027,7 @@ function visitDeli(album=false,page=shelf,num=page===shelf?leaf:0){
 function inspectGift(i,received=false){
  viewed=i
  let [name,price,line]=goods[i],owned=purse.owned.includes(i)
- let act=owned?btn(purse.pin===i?'飾るのをやめる':'町の画面に飾る','pinGift('+i+')','gold'):purse.coins>=price?btn(price+' 枚で交換','exchange('+i+')','gold'):'あと '+(price-purse.coins)+' 枚で交換できるよ'
+ let act=owned?btn(purse.pin===i?'飾るのをやめる':'町の画面に飾る','pinGift('+i+')','gold'):purse.coins>=price?btn(coinText(price)+' 枚で交換','exchange('+i+')','gold'):'あと ' +coinText(price-purse.coins)+' 枚で交換できるよ'
  screen('deliItem','<div class="market inspect">'+giftPic(i)+'<div>'+(received?'交換できたよ！':owned?'おみやげ帳　No. '+(i+1):'ウィットゥーン・デリ')+'　'+rarity(i)+'<h1>'+name+'</h1>'+line+'<p>'+wallet()+'</p><div class="row">'+btn('一覧へ','visitDeli(reading)')+act+'</div></div></div>',btn('‹ 町へ','back()'))
 }
 function exchange(i){
@@ -15086,7 +15089,7 @@ function finishInk(timeout){
  const color=blendInk(inkCounts()),score=p.drops.length?inkScore(p.goal,color):0
  p.done.push({goal:p.goal,color,score,hint:p.hint})
  const final=p.done.length===3,avg=Math.round(p.done.reduce((s,d)=>s+d.score,0)/p.done.length)
- const coins=Math.round(p.done.reduce((s,d)=>s+(d.hint ? .45 : 1)*Math.pow(d.score/100,3),0)*[6,10,14,18][p.rank])
+ const coins=Math.round(p.done.reduce((s,d)=>s+(d.hint ? .45 : 1)*Math.pow(d.score/100,3),0)*[12,18,25,32][p.rank])
  let reward=''
  if(final){
   if(coins)reward=winCoins(coins)
@@ -15687,7 +15690,7 @@ function lessonNext(){
  if(mode!=='lessonQuiz'||l.choice===null)return
  if(++l.pos<l.picked.length){l.choice=null;return lessonDraw()}
  const count=l.picked.length,score=l.correct*100/count
- const award=l.k===7?'復習で花丸 '+l.flowers+'個':winCoins(5+l.correct*4)
+ const award=l.k===7?'復習で花丸 '+l.flowers+'個':winCoins(5+l.correct*4+Math.max(0,l.correct-2)*10)
  pendingPrize=false
  const date=new Date().toLocaleDateString('ja-JP')
  schoolScreen('lessonEnd','<div class="schoolFrame"><div class="schoolTeacher"></div><div class="diploma"><small>ウィットの家　せんせの特別授業</small><h1>修 了 証</h1>'+([...subjects,'おまかせ','復習ノート'][l.k])+'　'+(hero?'そらいろ':'ミント')+'さん<br><strong>'+l.correct+' / '+count+'問正解'+(count===5?'　'+score+'点':'')+'</strong><br>'+date+'　せんせ より</div><div class="fishTalk"><div></div>おつかれさま！<br>ぎょえ～</div></div><div class="studyAward">'+award+'</div><div class="row">'+btn('町へ','back()')+btn('復習ノート','studyBook()')+btn('科目を選ぶ','lessonDoor()')+(l.k===7&&!study.missed.length?'':btn('もう一度','beginClass('+l.k+')','gold'))+'</div>')
@@ -16368,7 +16371,7 @@ function avatar(i){
 function screen(m,html='',bar=''){
  mode=m;drag=null;queueMemoryButton();ui.innerHTML=html;hud.innerHTML=bar;ui.style.background=m==='title'?'transparent':'#16173999'
 }
-function home(){screen('title','<div style="position:absolute;bottom:3%">'+btn('町にあそびにいく　›','choose()','gold')+'</div><div class=titleSave>'+btn('セーブ・引き継ぎ','openSave(true)')+(vault.now?btn('つづきから','enter(hero) ','gold'):'')+'</div>')}
+function home(){screen('title','<span class="titleVersion">'+document.title.match(/v[0-9.]+$/)[0]+'</span><div style="position:absolute;bottom:3%">'+btn('町にあそびにいく　›','choose()','gold')+'</div><div class=titleSave>'+btn('セーブ・引き継ぎ','openSave(true)')+(vault.now?btn('つづきから','enter(hero) ','gold'):'')+'</div>')}
 function choose(){screen('choose','<div class="big">どっちの子でお散歩する？</div><div class="row">'+btn(avatar(0)+'ミントコート','enter(0)','card')+btn(avatar(1)+'そらいろコート','enter(1)','card')+'</div>'+btn('タイトルへ','home()'))}
 function enter(n){hero=n;commit(snapshot());cam=240;x=tx=840;y=ty=523;steps=[];back();say('雪道をタップして移動　・　左右にスワイプで町を見渡そう',5)}
 function say(s,t=3){toast=s;until=time+t}
